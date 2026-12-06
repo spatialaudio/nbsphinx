@@ -124,6 +124,8 @@ linkcheck_ignore = [
     'https://repology.org/',
     # 403 Client Error: Forbidden
     'https://jupytext.org/',
+    # 429 Client Error: Too Many Requests for url:
+    'https://web.archive.org/',
 ]
 
 nitpicky = True
