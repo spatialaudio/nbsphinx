@@ -1268,8 +1268,10 @@ class RewriteLocalLinks(docutils.transforms.Transform):
         for node in self.document.findall(docutils.nodes.reference):
             filename, fragment = _local_file_from_reference(
                 node, self.document)
+            local_fragment = False
             if not filename:
                 if fragment:
+                    local_fragment = fragment != '#'
                     # This should not be needed if it weren't for
                     # https://github.com/sphinx-doc/sphinx/issues/11336 and
                     # https://github.com/sphinx-doc/sphinx/issues/11335
@@ -1300,6 +1302,14 @@ class RewriteLocalLinks(docutils.transforms.Transform):
                 reftarget = '/' + target_docname + target_ext
                 if reftype == 'ref':
                     reftarget = reftarget.lower()
+                    if (local_fragment and reftarget not in
+                            env.domaindata['std']['anonlabels']):
+                        # NB: This is a link to something that isn't a
+                        #     section of this notebook, e.g. an HTML anchor
+                        #     (<a id="...">) in a Markdown cell.
+                        #     Sphinx doesn't know about those, leave the
+                        #     link alone instead of warning about it.
+                        continue
                 linktext = node.astext()
                 xref = sphinx.addnodes.pending_xref(
                     reftype=reftype, reftarget=reftarget, refdomain='std',
