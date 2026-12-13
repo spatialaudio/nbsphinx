@@ -1200,7 +1200,8 @@ def _get_output_type(output):
                 latex_datatype = datatype
                 break
         else:
-            latex_datatype = ', '.join(output.data.keys())
+            # For LaTeX, skip holoviews and other web-only MIME types
+            latex_datatype = ''
     return html_datatype, latex_datatype
 
 
