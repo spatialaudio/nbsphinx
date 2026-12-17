@@ -38,7 +38,7 @@ Issues = "https://github.com/spatialaudio/nbsphinx/issues/"
 
 [dependency-groups]
 dev = [{ include-group = "test" }, { include-group = "doc" }]
-test = []
+test = ["pytest"]
 doc = [
     "ipykernel",
     "numpy",

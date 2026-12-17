@@ -60,7 +60,10 @@ jobs:
         $PIP install $SPHINX_PACKAGE
     - name: Install nbsphinx
       run: |
-        $PIP install --group doc .
+        $PIP install --group doc --group test .
+    - name: Run pytest
+      run: |
+        python -m pytest tests
     - name: Run Sphinx (HTML)
       run: |
         $SPHINX doc _build -b html

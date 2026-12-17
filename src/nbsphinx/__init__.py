@@ -1036,8 +1036,10 @@ def markdown2rst(text):
                 ]
             }]
         elif obj.get('t') == 'RawInline' and obj['c'][0] == 'tex':
+            lines = (line.strip() for line in obj['c'][1].splitlines())
+            math = '\n'.join(line for line in lines if line)
             obj = {'t': 'RawInline',
-                   'c': ['rst', ':nbsphinx-math:`{}`'.format(obj['c'][1])]}
+                   'c': ['rst', ':nbsphinx-math:`{}`'.format(math)]}
         elif obj.get('t') == 'RawInline' and obj['c'][0] == 'html':
             p = parse_citation(obj)
             if p.starttag:
