@@ -237,7 +237,7 @@ RST_TEMPLATE = """
 {% block nboutput -%}
 ..
 {# Empty comment to make sure the preceding directive (if any) is closed #}
-{%- set html_datatype, latex_datatype = output | get_output_type %}
+{%- set html_datatype, latex_datatype = output | get_output_type(resources) %}
 {%- if html_datatype == latex_datatype %}
 {{ insert_nboutput(html_datatype, output, cell) }}
 {% else %}
@@ -631,6 +631,7 @@ class NotebookParser(rst.Parser):
         resources['output_files_dir'] = os.path.relpath(auxdir, srcdir)
         resources['unique_key'] = re.sub('[/ ]', '_', env.docname)
         resources['nbsphinx_docname'] = env.docname
+        resources['nbsphinx_builder_format'] = env.app.builder.format
 
         # NB: The source file could have a different suffix
         #     if nbsphinx_custom_formats is used.
@@ -1179,7 +1180,7 @@ def _get_empty_lines(text):
     return before, after
 
 
-def _get_output_type(output):
+def _get_output_type(output, resources):
     """Choose appropriate output data types for HTML and LaTeX."""
     if output.output_type == 'stream':
         html_datatype = latex_datatype = 'text/plain'
@@ -1195,6 +1196,14 @@ def _get_output_type(output):
                 break
         else:
             html_datatype = ', '.join(output.data.keys())
+            if ('application/vnd.plotly.v1+json' in output.data
+                    and resources.get('nbsphinx_builder_format') == 'html'):
+                logger.warning(
+                    'Plotly output cannot be displayed in HTML. '
+                    'Use the "notebook" or "notebook_connected" Plotly renderer '
+                    'or provide a static image.',
+                    location=resources.get('nbsphinx_docname'),
+                    type='nbsphinx', subtype='plotly')
         for datatype in DISPLAY_DATA_PRIORITY_LATEX:
             if datatype in output.data:
                 latex_datatype = datatype
