@@ -1642,10 +1642,10 @@ def config_inited(app, config):
 def load_requirejs(app):
     config = app.config
     if config.nbsphinx_requirejs_path is None:
-        config.nbsphinx_requirejs_path = 'https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js'
+        config.nbsphinx_requirejs_path = 'https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.8/require.min.js'
     if config.nbsphinx_requirejs_options is None:
         config.nbsphinx_requirejs_options = {
-            'integrity': 'sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=',
+            'integrity': 'sha512-XRMzrhsH5As6QMkJhTSsj2xyYuLHJ5x751L3LjMX6tQ1CmeRWdBLGHBVpIlBONEC5ZYwH2Oyrf6QCtS3eKBm+w==',
             'crossorigin': 'anonymous',
         }
     if config.nbsphinx_requirejs_path:
