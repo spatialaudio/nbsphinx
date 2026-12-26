@@ -272,6 +272,35 @@ div.rendered_html tbody tr:hover {
 }
 {% endif %}
 
+/* The Read the Docs theme adds margins to xarray controls and lists
+ * and styles the dataset's attributes as API signatures. */
+.wy-nav-content .rst-content .nboutput .xr-wrap ul,
+.wy-nav-content .rst-content .nboutput .xr-wrap li,
+.wy-nav-content .rst-content .nboutput .xr-wrap li > * {
+    margin: 0;
+}
+
+.wy-nav-content .rst-content .nboutput dl.xr-attrs {
+    margin: 0 !important;
+}
+
+.wy-nav-content .rst-content .nboutput dl.xr-attrs > dt,
+.wy-nav-content .rst-content .nboutput dl.xr-attrs > dd {
+    margin: 0 !important;
+    padding: 0 10px 0 0 !important;
+    line-height: inherit !important;
+}
+
+.wy-nav-content .rst-content .nboutput dl.xr-attrs > dt {
+    display: block !important;
+    border: none !important;
+    background: none !important;
+    position: static !important;
+    color: var(--xr-font-color2) !important;
+    font-size: inherit !important;
+    font-weight: normal;
+}
+
 {#-
 vim:ft=css
 #}
