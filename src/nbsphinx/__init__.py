@@ -1726,9 +1726,16 @@ def set_flag_to_add_mathjax(app, pagename, templatename, context, doctree):
 def html_page_context(app, pagename, templatename, context, doctree):
     """Add CSS files for code cells and galleries."""
     # NB: the CSS files are copied in html_collect_pages().
-    if doctree and doctree.get('nbsphinx_code_css'):
+    if doctree is None:
+        return
+    has_cells = doctree.get('nbsphinx_code_css')
+    if not has_cells and app.builder.name == 'singlehtml':
+        # Inlining toctrees preserves the child nodes, not their document flags.
+        has_cells = any(isinstance(node, (CodeAreaNode, FancyOutputNode))
+                        for node in doctree.findall())
+    if has_cells:
         app.add_css_file('nbsphinx-code-cells.css')
-    if doctree and doctree.get('nbsphinx_gallery_css'):
+    if doctree.get('nbsphinx_gallery_css'):
         app.add_css_file('nbsphinx-gallery.css')
 
 
